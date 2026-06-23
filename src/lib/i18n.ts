@@ -26,7 +26,7 @@ type WidenLeaf<T> = T extends readonly string[]
 
 const dict = { en, it };
 
-export function getDictionary(locale: Locale) {
+export function getDictionary(locale: Locale): Dictionary {
   return dict[locale];
 }
 
@@ -34,4 +34,10 @@ export function isLocale(x: string): x is Locale {
   return (locales as readonly string[]).includes(x);
 }
 
-export type Dictionary = typeof en;
+/**
+ * Public dictionary shape consumed by components. Uses the widened `Messages`
+ * structure (string leaves rather than the `as const` literals from `en`) so a
+ * value from either locale — including the Italian `Messages` object — is
+ * assignable to it.
+ */
+export type Dictionary = Messages;

@@ -1,7 +1,10 @@
 import { Fraunces, Outfit } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { isLocale, locales } from "@/lib/i18n";
+import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { Nav } from "@/components/layout/Nav";
+import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
@@ -19,10 +22,16 @@ export default async function LocaleLayout({
 }>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const dict = getDictionary(locale);
 
   return (
     <html lang={locale} className={`${fraunces.variable} ${outfit.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Nav locale={locale} dict={dict} />
+        <main>{children}</main>
+        <Footer locale={locale} dict={dict} />
+        <WhatsAppFloat />
+      </body>
     </html>
   );
 }
