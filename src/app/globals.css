@@ -16,3 +16,37 @@
   body { background: var(--color-cream); color: var(--color-olive); font-family: var(--font-sans); }
   h1, h2, h3 { font-family: var(--font-display); }
 }
+
+@layer utilities {
+  /* Staggered hero entrance — opacity + gentle rise. */
+  .hero-reveal {
+    opacity: 0;
+    animation: hero-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes hero-reveal {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Looping scroll-cue dot. */
+  .hero-scroll { animation: hero-scroll 1.8s ease-in-out infinite; }
+  @keyframes hero-scroll {
+    0%, 100% { transform: translateY(0); opacity: 0.4; }
+    50% { transform: translateY(7px); opacity: 1; }
+  }
+
+  /* Line-clamp helpers for card teasers. */
+  .line-clamp-1, .line-clamp-2, .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-1 { -webkit-line-clamp: 1; }
+  .line-clamp-2 { -webkit-line-clamp: 2; }
+  .line-clamp-3 { -webkit-line-clamp: 3; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-reveal { animation: none; opacity: 1; transform: none; }
+    .hero-scroll { animation: none; }
+  }
+}
