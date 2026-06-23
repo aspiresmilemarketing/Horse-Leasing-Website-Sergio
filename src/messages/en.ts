@@ -77,4 +77,6 @@ export const en = {
   },
 } as const;
 
-export type Dictionary = typeof en;
+// Internal narrow (literal) shape of the English source. The public,
+// locale-agnostic `Dictionary` type lives in `@/lib/i18n` (widened `Messages`).
+export type EnDictionary = typeof en;

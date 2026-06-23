@@ -80,7 +80,12 @@ export function Footer({ locale, dict }: FooterProps) {
           </h2>
           <ul className="mt-5 flex flex-col gap-3 text-[0.95rem]">
             <li>
-              <a href={wa} rel="noopener noreferrer" className={contactLinkClass}>
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={contactLinkClass}
+              >
                 {dict.common.whatsapp}
               </a>
             </li>

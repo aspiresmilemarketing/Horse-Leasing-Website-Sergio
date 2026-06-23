@@ -42,6 +42,10 @@ export function Nav({ locale, dict }: NavProps) {
 
   const close = useCallback(() => setOpen(false), []);
 
+  // Close on any route change (link click, back/forward, programmatic nav).
+  // Also guarantees the body scroll-lock is released after navigation.
+  useEffect(() => setOpen(false), [pathname]);
+
   // Close the mobile menu on Escape and lock body scroll while it's open.
   useEffect(() => {
     if (!open) return;
@@ -118,7 +122,15 @@ export function Nav({ locale, dict }: NavProps) {
         {/* Right cluster (desktop) */}
         <div className="hidden items-center gap-5 md:flex">
           <LocaleToggle current={locale} className="text-cream" />
-          <Button as="a" href={wa} variant="primary" size="sm" className="gap-2">
+          <Button
+            as="a"
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="primary"
+            size="sm"
+            className="gap-2"
+          >
             <WhatsAppGlyph size={16} />
             {dict.common.whatsapp}
           </Button>
@@ -193,7 +205,15 @@ export function Nav({ locale, dict }: NavProps) {
         </ul>
 
         <div className="mt-auto flex flex-col gap-6 pt-10">
-          <Button as="a" href={wa} variant="primary" size="lg" className="w-full gap-2">
+          <Button
+            as="a"
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="primary"
+            size="lg"
+            className="w-full gap-2"
+          >
             <WhatsAppGlyph size={18} />
             {dict.common.whatsapp}
           </Button>
