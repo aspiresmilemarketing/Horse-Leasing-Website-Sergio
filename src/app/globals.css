@@ -11,6 +11,8 @@
   --font-sans: var(--font-outfit);
 }
 
-html { scroll-behavior: smooth; }
-body { background: var(--color-cream); color: var(--color-olive); font-family: var(--font-sans); }
-h1, h2, h3 { font-family: var(--font-display); }
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-cream); color: var(--color-olive); font-family: var(--font-sans); }
+  h1, h2, h3 { font-family: var(--font-display); }
+}
