@@ -1,0 +1,51 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Marcellus&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  .brand-card { padding:38px 30px; text-align:center; min-height:230px; display:flex; flex-direction:column; justify-content:center; }
+  .brand-name { font-size:42px; line-height:1; margin:0 0 6px; letter-spacing:.5px; }
+  .brand-tag { font-family:'Outfit',sans-serif; font-weight:300; font-size:14px; letter-spacing:.08em; text-transform:uppercase; opacity:.7; margin:10px 0 16px; }
+  .brand-note { font-family:'Outfit',sans-serif; font-weight:300; font-size:14.5px; line-height:1.5; opacity:.9; max-width:340px; margin:0 auto; }
+  .a .brand-name { font-family:'Fraunces',serif; font-weight:500; }
+  .b .brand-name { font-family:'Marcellus',serif; text-transform:uppercase; letter-spacing:3px; font-size:34px; }
+  .c .brand-name { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:48px; }
+  .d .brand-name { font-family:'Fraunces',serif; font-weight:400; font-style:italic; }
+</style>
+
+<h2>Pick a brand direction (or mix &amp; match)</h2>
+<p class="subtitle">Each is a different personality. Click the one that feels closest — we'll refine name + logo from there. The typefaces shown are part of the personality too.</p>
+
+<div class="cards">
+  <div class="card a" data-choice="sellare" onclick="toggleSelect(this)">
+    <div class="brand-card">
+      <p class="brand-name">Sellàre</p>
+      <p class="brand-tag">The Art of Horse Leasing · Sicily</p>
+      <p class="brand-note"><b>Coined &amp; couture.</b> From the Italian <i>sella</i> (saddle). Reads like a fashion house — single word, ownable, premium. Maximum "designed object," least literal.</p>
+    </div>
+  </div>
+
+  <div class="card b" data-choice="trinacria" onclick="toggleSelect(this)">
+    <div class="brand-card">
+      <p class="brand-name">Trinàcria</p>
+      <p class="brand-tag">Equestrian Leasing · Under the Sicilian Sun</p>
+      <p class="brand-note"><b>Rooted &amp; iconic.</b> Trinacria is the ancient three-legged symbol of Sicily. Instant place + heritage. Strong logo potential built on the symbol itself.</p>
+    </div>
+  </div>
+
+  <div class="card c" data-choice="nebrodi" onclick="toggleSelect(this)">
+    <div class="brand-card">
+      <p class="brand-name">Nèbrodi</p>
+      <p class="brand-tag">Sicilian Horses, Leased</p>
+      <p class="brand-note"><b>Terroir &amp; story.</b> Named for the Nebrodi mountains — home of the native Sanfratellano breed. Reads like a wine estate: land-led, authentic, unrepeatable by competitors.</p>
+    </div>
+  </div>
+
+  <div class="card d" data-choice="soleesella" onclick="toggleSelect(this)">
+    <div class="brand-card">
+      <p class="brand-name">Sole &amp; Sella</p>
+      <p class="brand-tag">Horse Leasing in Sicily</p>
+      <p class="brand-note"><b>Warm &amp; bilingual.</b> "Sun &amp; Saddle." Alliterative in Italian, charming to English ears, friendly rather than aloof. Approachable-premium.</p>
+    </div>
+  </div>
+</div>

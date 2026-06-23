@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-olive: #1f2a23;
+  --color-olive-deep: #3a4a3c;
+  --color-gold: #c9a24b;
+  --color-sand: #e7dcc6;
+  --color-cream: #f4efe6;
+  --color-ink: #161513;
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-outfit);
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-cream); color: var(--color-olive); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); }

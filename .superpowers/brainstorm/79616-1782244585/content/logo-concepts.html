@@ -1,0 +1,111 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  .logo-card { padding:34px 24px 28px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .logo-stage { width:100%; height:190px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px; }
+  .stage-dark { background:#1f2a23; }
+  .stage-light { background:#f4efe6; }
+  .wm { font-family:'Marcellus',serif; letter-spacing:6px; text-transform:uppercase; font-size:22px; }
+  .wm-sub { font-family:'Outfit',sans-serif; font-weight:300; letter-spacing:4px; text-transform:uppercase; font-size:9px; margin-top:4px; opacity:.75; }
+  .gold { color:#c9a24b; } .cream { color:#f4efe6; } .ink { color:#1f2a23; }
+  .logo-desc { font-family:'Outfit',sans-serif; font-weight:300; font-size:14px; line-height:1.5; opacity:.9; max-width:300px; }
+  .logo-title { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:22px; margin:0; }
+</style>
+
+<h2>Three logo concepts for Trinàcria</h2>
+<p class="subtitle">Same name, three different marks. Each shown on dark + the wordmark lockup. Click your favourite — we can refine colour, weight and detail after.</p>
+
+<div class="cards">
+
+  <!-- Concept 1: Triskelion pinwheel -->
+  <div class="card" data-choice="triskelion" onclick="toggleSelect(this)">
+    <div class="logo-card">
+      <p class="logo-title">A · The Triskelion</p>
+      <div class="logo-stage stage-dark">
+        <svg width="76" height="76" viewBox="0 0 100 100" aria-label="triskelion">
+          <g fill="#c9a24b">
+            <g>
+              <path d="M50 50 C40 28 52 12 66 8 C60 30 62 42 50 50 Z"/>
+            </g>
+            <g transform="rotate(120 50 50)">
+              <path d="M50 50 C40 28 52 12 66 8 C60 30 62 42 50 50 Z"/>
+            </g>
+            <g transform="rotate(240 50 50)">
+              <path d="M50 50 C40 28 52 12 66 8 C60 30 62 42 50 50 Z"/>
+            </g>
+            <circle cx="50" cy="50" r="6"/>
+          </g>
+        </svg>
+        <div>
+          <div class="wm gold">Trinàcria</div>
+          <div class="wm-sub cream">Equestrian · Sicilia</div>
+        </div>
+      </div>
+      <p class="logo-desc"><b>Authentic &amp; abstract.</b> The real three-fold Sicilian motif, spun into a pinwheel of motion — reads as gallop and as the island. Most ownable, scales to a tiny favicon.</p>
+    </div>
+  </div>
+
+  <!-- Concept 2: Heraldic crest -->
+  <div class="card" data-choice="crest" onclick="toggleSelect(this)">
+    <div class="logo-card">
+      <p class="logo-title">B · The Crest</p>
+      <div class="logo-stage stage-dark">
+        <svg width="92" height="92" viewBox="0 0 120 120" aria-label="crest">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#c9a24b" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#c9a24b" stroke-width="3"/>
+          <!-- horseshoe -->
+          <path d="M48 78 C40 70 40 56 50 50 C58 45 66 49 70 56 C72 49 70 41 62 39 C48 35 36 46 37 62 C38 74 46 82 56 86"
+                fill="none" stroke="#c9a24b" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- sun above -->
+          <circle cx="60" cy="44" r="5" fill="#c9a24b"/>
+          <g stroke="#c9a24b" stroke-width="1.6" stroke-linecap="round">
+            <line x1="60" y1="32" x2="60" y2="36"/>
+            <line x1="70" y1="35" x2="68" y2="38"/>
+            <line x1="50" y1="35" x2="52" y2="38"/>
+          </g>
+          <path id="arcTop" d="M24 60 A36 36 0 0 1 96 60" fill="none"/>
+          <text font-family="Marcellus" font-size="10.5" letter-spacing="3" fill="#f4efe6">
+            <textPath href="#arcTop" startOffset="50%" text-anchor="middle">TRINÀCRIA</textPath>
+          </text>
+        </svg>
+        <div class="wm-sub cream">Equestrian Leasing · Sicilia · Est. 2026</div>
+      </div>
+      <p class="logo-desc"><b>Heritage &amp; trust.</b> A heraldic roundel — horseshoe + Sicilian sun inside a double ring. Signals an established, premium operation. Perfect for stamps, badges, stable signage.</p>
+    </div>
+  </div>
+
+  <!-- Concept 3: Horseshoe + sun minimal -->
+  <div class="card" data-choice="horseshoe" onclick="toggleSelect(this)">
+    <div class="logo-card">
+      <p class="logo-title">C · Sun &amp; Shoe</p>
+      <div class="logo-stage stage-light">
+        <svg width="80" height="80" viewBox="0 0 120 120" aria-label="horseshoe and sun">
+          <!-- rising sun rays -->
+          <g stroke="#c9a24b" stroke-width="2.4" stroke-linecap="round">
+            <line x1="60" y1="20" x2="60" y2="30"/>
+            <line x1="84" y1="26" x2="79" y2="35"/>
+            <line x1="36" y1="26" x2="41" y2="35"/>
+            <line x1="98" y1="44" x2="90" y2="49"/>
+            <line x1="22" y1="44" x2="30" y2="49"/>
+          </g>
+          <circle cx="60" cy="52" r="13" fill="#c9a24b"/>
+          <!-- horseshoe cradle -->
+          <path d="M34 60 C30 84 44 102 60 102 C76 102 90 84 86 60"
+                fill="none" stroke="#1f2a23" stroke-width="6" stroke-linecap="round"/>
+          <g fill="#1f2a23">
+            <circle cx="35" cy="61" r="2.4"/><circle cx="85" cy="61" r="2.4"/>
+            <circle cx="40" cy="92" r="2.4"/><circle cx="80" cy="92" r="2.4"/>
+          </g>
+        </svg>
+        <div>
+          <div class="wm ink">Trinàcria</div>
+          <div class="wm-sub ink">Horse Leasing in Sicily</div>
+        </div>
+      </div>
+      <p class="logo-desc"><b>Warm &amp; modern.</b> A horseshoe cradling the Sicilian sun. The most literally equestrian + sun-drenched of the three, and the friendliest. Lovely on cream.</p>
+    </div>
+  </div>
+
+</div>
