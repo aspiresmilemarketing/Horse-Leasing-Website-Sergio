@@ -18,7 +18,7 @@ export const team: TeamMember[] = [
     ],
     bio: "Born in the hills above Cefalù, Alessandra grew up riding Sanfratellano ponies bareback through the Nebrodi forests before training formally in Rome and competing across Italy. After a decade on the national showjumping circuit she returned to Sicily with a mission: to make quality horses accessible without the burden of ownership, and to bring international attention to the Sanfratellano breed. She oversees every horse match personally and still teaches six days a week.",
     photo:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
   },
   {
     name: "Davide Lo Presti",
@@ -30,6 +30,6 @@ export const team: TeamMember[] = [
     ],
     bio: "Davide manages the day-to-day operations of the yard — from feed schedules at dawn to late-evening health checks. A former eventing rider who transitioned into coaching after injury, he brings a meticulous eye to horse welfare and an infectious enthusiasm to every flatwork session. He designed the cross-country course on the property and is the person you'll WhatsApp at 10 pm when your horse looks a bit off.",
     photo:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
   },
 ];

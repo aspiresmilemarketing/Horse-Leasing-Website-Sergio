@@ -21,7 +21,7 @@ export const reviews: Review[] = [
     rating: 5,
     text: "We holiday in Sicily every spring, and I decided to try a three-month half lease instead of booking random trail rides. The difference is night and day — I had my own horse, a proper training programme, and real progress to show for it. Maestrale and I jumped our first 1.10m course together. Already booked again for next year.",
     avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=200&q=80",
   },
   {
     name: "Sophie Thornton",
@@ -29,7 +29,7 @@ export const reviews: Review[] = [
     rating: 5,
     text: "As a competitive rider relocating to Palermo for work, finding quality horses was my biggest worry. Trinàcria's sport lease gave me access to Etna, who is honestly the most scopey horse I've ever sat on. The coaching is top-tier, the facilities are immaculate, and riding with Mount Etna on the horizon never gets old.",
     avatar:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      "https://images.unsplash.com/photo-1545167622-3a6ac756afa4?auto=format&fit=crop&w=200&q=80",
   },
   {
     name: "Marco Insalaco",
@@ -45,6 +45,6 @@ export const reviews: Review[] = [
     rating: 5,
     text: "I'm a dressage rider used to KWPN horses at home, so I was sceptical about leasing in Sicily. Then I rode Dolce Vita — her Vivaldi bloodline is obvious in every extension. The arena footing is excellent, the vet and farrier schedule is exactly what you'd expect in the Netherlands, and the weather means I ride outdoors in January. It's a dream.",
     avatar:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      "https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=200&q=80",
   },
 ];

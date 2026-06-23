@@ -5,7 +5,7 @@ export type LeaseTier = {
   blurb: string;
   includes: string[];
   durationsMonths: number[];
-  icon: string;
+  icon: "half" | "full" | "trophy";
 };
 
 export const leaseTiers: LeaseTier[] = [

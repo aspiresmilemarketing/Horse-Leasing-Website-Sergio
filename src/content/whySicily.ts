@@ -1,7 +1,7 @@
 export type Reason = {
   title: string;
   body: string;
-  icon: string;
+  icon: "sun" | "horse" | "care" | "plane";
 };
 
 export const whySicily: Reason[] = [
