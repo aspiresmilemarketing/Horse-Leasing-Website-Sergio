@@ -57,13 +57,13 @@ export default async function Home({
   return (
     <>
       <Hero locale={loc} dict={dict} />
-      <TrustBar />
-      <WhySicily dict={dict} />
+      <TrustBar dict={dict} />
+      <WhySicily locale={loc} dict={dict} />
       <LeaseTiers locale={loc} dict={dict} />
       <FeaturedHorses locale={loc} dict={dict} />
-      <HowItWorks dict={dict} />
+      <HowItWorks locale={loc} dict={dict} />
       <WhatsIncluded dict={dict} />
-      <MeetTheTeam dict={dict} />
+      <MeetTheTeam locale={loc} dict={dict} />
       <Testimonials dict={dict} />
       <FaqTeaser locale={loc} dict={dict} />
       <EnquiryCta locale={loc} dict={dict} />

@@ -48,7 +48,7 @@ export function Footer({ locale, dict }: FooterProps) {
           </p>
           {site.fise && (
             <div className="mt-6">
-              <Badge tone="gold">FISE Affiliated</Badge>
+              <Badge tone="gold">{dict.trustBar.fise}</Badge>
             </div>
           )}
           <p className="mt-6 text-sm text-cream/55">{site.address}</p>

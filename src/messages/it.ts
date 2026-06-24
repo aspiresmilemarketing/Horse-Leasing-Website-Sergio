@@ -1,11 +1,6 @@
-import { en } from "@/messages/en";
 import type { Messages } from "@/lib/i18n";
 
-// Italian dictionary. Starts as a structural spread of `en` so every key
-// exists (English fallback), with the most visible strings translated.
-// Remaining strings will be translated in a later pass.
 export const it: Messages = {
-  ...en,
   nav: {
     horses: "Cavalli",
     leasing: "Leasing",
@@ -20,16 +15,84 @@ export const it: Messages = {
     ctaPrimary: "Trova il tuo cavallo",
     ctaSecondary: "Inviaci un video su WhatsApp",
   },
+  common: {
+    from: "da",
+    perMonth: "/mese",
+    viewHorse: "Scopri",
+    learnMore: "Scopri di più",
+    whatsapp: "WhatsApp",
+    email: "Email",
+    phone: "Telefono",
+    months: "mesi",
+    availability: {
+      available: "Disponibile",
+      booked: "Prenotato",
+      waitlist: "Lista d'attesa",
+    },
+  },
   sections: {
     whySicily: "Perché fare leasing in Sicilia",
+    whySicilySubtitle: "Un clima, una razza autoctona e un modello di cura all-inclusive che non troverai da nessun'altra parte in Europa.",
     leaseTypes: "Scegli il tuo leasing",
+    leaseTypesSubtitle: "Tre modi per cavalcare — da pochi giorni a settimana a una partnership pronta per la competizione. La cura è inclusa in ogni livello.",
     featuredHorses: "I nostri cavalli",
+    featuredHorsesSubtitle: "Abbinati al tuo livello e alle tue ambizioni — da schoolmaster dolci a cavalli sportivi seri.",
     allHorses: "Tutti i nostri cavalli",
     howItWorks: "Come funziona il leasing",
+    howItWorksSubtitle: "Dal primo messaggio al primo galoppo — un percorso guidato, senza pressione.",
     whatsIncluded: "Cosa è incluso",
+    whatsIncludedSubtitle: "Tutto ciò di cui il tuo cavallo ha bisogno è nella quota mensile. Ecco esattamente dove si traccia il confine.",
     team: "Il nostro team",
+    teamSubtitle: "Piccolo, pratico e ossessionato dal benessere. Conoscerai tutti per nome entro una settimana.",
     reviews: "Cosa dicono i nostri cavalieri",
+    reviewsSubtitle: "Parole vere dei nostri clienti dalla Sicilia, dall'Europa e dal Regno Unito.",
     faq: "Domande e risposte",
+    faqSubtitle: "Le domande che i cavalieri ci fanno più spesso. Tutto il resto è a un messaggio di distanza.",
     enquire: "Inizia la tua richiesta",
+    enquireSubtitle: "Raccontaci della tua equitazione e delle tue date. Ti abbineremo a un cavallo e sarai in sella sotto il sole siciliano.",
+    mostPopular: "Più popolare",
+  },
+  whatsIncluded: {
+    includedTitle: "Incluso nel tuo leasing",
+    youArrangeTitle: "Cosa organizzi tu",
+    included: [
+      "Controlli veterinari",
+      "Maniscalco",
+      "Accesso al campo",
+      "Sessioni di allenamento settimanali",
+    ],
+    youArrange: [
+      "Assicurazione personale",
+      "Quote di iscrizione alle gare",
+      "La tua attrezzatura da equitazione",
+    ],
+  },
+  form: {
+    name: "Il tuo nome",
+    email: "Email",
+    whatsapp: "Numero WhatsApp",
+    level: "Il tuo livello di equitazione",
+    discipline: "Disciplina preferita",
+    tier: "Tipo di leasing",
+    duration: "Durata preferita",
+    goals: "I tuoi obiettivi",
+    video: "Link a un breve video di equitazione",
+    videoHelp:
+      "Per abbinarti al cavallo giusto, condividi un breve video di te a cavallo (YouTube, Instagram, Drive…).",
+    submit: "Invia richiesta",
+    success: "Grazie — ti contatteremo molto presto.",
+    durationMonths: "{n} mesi",
+  },
+  footer: {
+    tagline: "Leasing di Cavalli in Sicilia",
+    rights: "Tutti i diritti riservati",
+    designed: "Progettato in Sicilia",
+  },
+  trustBar: {
+    ratedBy: "Valutato da {count} cavalieri",
+    fise: "Affiliato FISE",
+    fiseLabel: "Federazione Italiana Sport Equestri certificata",
+    weather: "10–11 mesi",
+    weatherLabel: "Di tempo cavalcabile ogni anno",
   },
 };

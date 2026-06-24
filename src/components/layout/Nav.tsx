@@ -73,7 +73,7 @@ export function Nav({ locale, dict }: NavProps) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ease-out",
         solid
-          ? "border-b border-gold/25 bg-olive/95 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur"
+          ? "border-b border-gold/20 bg-olive/90 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl backdrop-saturate-150"
           : "border-b border-transparent bg-transparent",
       )}
     >

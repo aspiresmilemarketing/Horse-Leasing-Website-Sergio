@@ -1,10 +1,12 @@
+import type { Locale } from "@/lib/i18n";
+
 export type Reason = {
   title: string;
   body: string;
   icon: "sun" | "horse" | "care" | "plane";
 };
 
-export const whySicily: Reason[] = [
+const en: Reason[] = [
   {
     title: "Year-Round Riding Climate",
     body: "Sicily enjoys 10–11 months of rideable weather, with mild winters rarely dropping below 10 °C in the hills. While riders in northern Europe lose months to frozen arenas and mud, you'll be schooling outdoors in January. Summer mornings start cool at altitude in the Nebrodi, so even July and August offer comfortable early sessions.",
@@ -26,3 +28,34 @@ export const whySicily: Reason[] = [
     icon: "plane",
   },
 ];
+
+const itContent: Reason[] = [
+  {
+    title: "Clima ideale per cavalcare tutto l'anno",
+    body: "La Sicilia gode di 10–11 mesi di clima cavalcabile, con inverni miti che raramente scendono sotto i 10 °C sulle colline. Mentre i cavalieri del nord Europa perdono mesi per arene ghiacciate e fango, tu cavalcherai all'aperto a gennaio. Le mattine estive sono fresche in quota nei Nebrodi, quindi anche luglio e agosto offrono sessioni mattutine confortevoli.",
+    icon: "sun",
+  },
+  {
+    title: "La razza autoctona Sanfratellano",
+    body: "Il Sanfratellano è il cavallo semi-selvatico della Sicilia, allevato per secoli nelle aspre montagne dei Nebrodi. Resistente, dal piede sicuro e calmo sotto pressione, questi cavalli sono straordinari compagni di sentiero e dolci schoolmaster. Prendendo in leasing un Sanfratellano sostieni anche la conservazione di una razza con meno di 3.000 animali registrati.",
+    icon: "horse",
+  },
+  {
+    title: "Cura professionale tutto incluso",
+    body: "Ogni leasing include pensione completa: alimentazione quotidiana e pascolo, controlli veterinari programmati, visite del maniscalco ogni 6–8 settimane e un piano di esercizio personalizzato. Tu cavalchi — noi ci occupiamo di tutto il resto. Nessun costo nascosto, nessuna sorpresa, nessun turno alle 6 del mattino a meno che non lo desideri.",
+    icon: "care",
+  },
+  {
+    title: "Dalla vacanza al leasing — prova prima di impegnarti",
+    body: "Vola a Catania o Palermo, trascorri qualche giorno esplorando la Sicilia, poi visita il nostro centro per una cavalcata di prova. Se la chimica è quella giusta, puoi iniziare un leasing sul posto o riservare il tuo cavallo per una data futura. È l'unico programma equestre pensato per trasformare una vacanza in una partnership equestre.",
+    icon: "plane",
+  },
+];
+
+const data = { en, it: itContent };
+
+export function getWhySicily(locale: Locale): Reason[] {
+  return data[locale];
+}
+
+export { en as whySicily };

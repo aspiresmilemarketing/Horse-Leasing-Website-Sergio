@@ -21,6 +21,7 @@ export const en = {
     whatsapp: "WhatsApp",
     email: "Email",
     phone: "Phone",
+    months: "months",
     availability: {
       available: "Available",
       booked: "Booked",
@@ -29,15 +30,25 @@ export const en = {
   },
   sections: {
     whySicily: "Why lease in Sicily",
+    whySicilySubtitle: "A climate, a heritage breed and an all-in-care model you won't find together anywhere else in Europe.",
     leaseTypes: "Choose your lease",
+    leaseTypesSubtitle: "Three ways to ride — from a few days a week to a competition-ready partnership. Care is included in every tier.",
     featuredHorses: "Meet our horses",
+    featuredHorsesSubtitle: "Hand-matched to your level and ambition — from gentle schoolmasters to serious sport horses.",
     allHorses: "Meet all our horses",
     howItWorks: "How leasing works",
+    howItWorksSubtitle: "From first message to first canter — a guided, no-pressure path.",
     whatsIncluded: "What's included",
+    whatsIncludedSubtitle: "Everything your horse needs is in the monthly fee. Here's exactly where the line is drawn.",
     team: "Meet the team",
+    teamSubtitle: "Small, hands-on and obsessive about welfare. You'll know everyone by name within a week.",
     reviews: "What our riders say",
+    reviewsSubtitle: "Real words from leasers across Sicily, Europe and the UK.",
     faq: "Questions, answered",
+    faqSubtitle: "The questions riders ask us most. Everything else is one message away.",
     enquire: "Start your enquiry",
+    enquireSubtitle: "Tell us about your riding and your dates. We'll match you with a horse and have you in the saddle under the Sicilian sun.",
+    mostPopular: "Most popular",
   },
   whatsIncluded: {
     includedTitle: "Included in your lease",
@@ -75,8 +86,13 @@ export const en = {
     rights: "All rights reserved",
     designed: "Designed in Sicily",
   },
+  trustBar: {
+    ratedBy: "Rated by {count} riders",
+    fise: "FISE Affiliated",
+    fiseLabel: "Certified Italian equestrian federation",
+    weather: "10–11 months",
+    weatherLabel: "Of rideable weather every year",
+  },
 } as const;
 
-// Internal narrow (literal) shape of the English source. The public,
-// locale-agnostic `Dictionary` type lives in `@/lib/i18n` (widened `Messages`).
 export type EnDictionary = typeof en;

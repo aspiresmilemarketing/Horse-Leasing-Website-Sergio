@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n";
+
 export type LeaseTier = {
   id: "half" | "full" | "sport";
   name: string;
@@ -8,7 +10,7 @@ export type LeaseTier = {
   icon: "half" | "full" | "trophy";
 };
 
-export const leaseTiers: LeaseTier[] = [
+const en: LeaseTier[] = [
   {
     id: "half",
     name: "Half Lease",
@@ -63,3 +65,67 @@ export const leaseTiers: LeaseTier[] = [
     icon: "trophy",
   },
 ];
+
+const itContent: LeaseTier[] = [
+  {
+    id: "half",
+    name: "Mezzo Leasing",
+    priceFrom: 280,
+    blurb:
+      "Condividi la gioia di un cavallo con 3 giorni di equitazione a settimana — perfetto per iniziare senza un impegno totale.",
+    includes: [
+      "3 giorni di equitazione programmati a settimana",
+      "Accesso completo a campo e tondino",
+      "Una lezione di gruppo settimanale con istruttore FISE",
+      "Cura quotidiana condivisa (alimentazione, pascolo, toelettatura base)",
+      "Uso dell'attrezzatura comune se necessario",
+      "Supporto WhatsApp dal team del centro",
+    ],
+    durationsMonths: [3, 6, 12],
+    icon: "half",
+  },
+  {
+    id: "full",
+    name: "Leasing Completo",
+    priceFrom: 520,
+    blurb:
+      "Il tuo cavallo, il tuo programma — accesso esclusivo giornaliero con cura professionale completa inclusa.",
+    includes: [
+      "Accesso esclusivo 7 giorni su 7",
+      "Pensione completa (alimentazione, pascolo, box, toelettatura giornaliera)",
+      "Controlli veterinari programmati (due volte l'anno)",
+      "Visite del maniscalco ogni 6–8 settimane",
+      "Una sessione di allenamento privata settimanale",
+      "Accesso a campo, sentieri e percorso cross-country",
+      "Piano personalizzato di alimentazione e esercizio",
+    ],
+    durationsMonths: [3, 6, 12],
+    icon: "full",
+  },
+  {
+    id: "sport",
+    name: "Sport / Competizione",
+    priceFrom: 780,
+    blurb:
+      "Tutto ciò che serve per competere — un atleta preparato, coaching esperto e logistica gare gestita per te.",
+    includes: [
+      "Cavallo pronto per la competizione abbinato al tuo livello e disciplina",
+      "Due sessioni di coaching settimanali (piano + salto o dressage)",
+      "Pensione completa con programma nutrizionale per cavalli sportivi",
+      "Amministrazione iscrizioni gare e coordinamento trasporto",
+      "Cura veterinaria e maniscalco con programma sportivo",
+      "Analisi video di allenamenti e gare",
+      "Accesso a tutte le strutture incluso percorso cross-country",
+    ],
+    durationsMonths: [3, 6, 12],
+    icon: "trophy",
+  },
+];
+
+const data = { en, it: itContent };
+
+export function getLeaseTiers(locale: Locale): LeaseTier[] {
+  return data[locale];
+}
+
+export { en as leaseTiers };

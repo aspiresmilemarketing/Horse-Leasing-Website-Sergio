@@ -1,10 +1,12 @@
+import type { Locale } from "@/lib/i18n";
+
 export type Step = {
   n: number;
   title: string;
   body: string;
 };
 
-export const steps: Step[] = [
+const en: Step[] = [
   {
     n: 1,
     title: "Enquire",
@@ -36,3 +38,44 @@ export const steps: Step[] = [
     body: "Collect your schedule, meet the team, and begin your partnership — whether that's your first ever canter or your next 1.30m class.",
   },
 ];
+
+const itContent: Step[] = [
+  {
+    n: 1,
+    title: "Richiedi informazioni",
+    body: "Compila il nostro breve modulo o inviaci un messaggio WhatsApp raccontandoci della tua esperienza equestre, obiettivi e date preferite.",
+  },
+  {
+    n: 2,
+    title: "Inviaci un video",
+    body: "Condividi un breve video di te a cavallo così possiamo valutare il tuo livello attuale e iniziare a pensare al cavallo giusto per te.",
+  },
+  {
+    n: 3,
+    title: "Ti abbiniamo a un cavallo",
+    body: "In base al tuo video, esperienza e ambizioni, ti suggeriremo uno o due cavalli e ti spiegheremo perché sono adatti a te.",
+  },
+  {
+    n: 4,
+    title: "Periodo di prova",
+    body: "Visita il centro per una cavalcata di prova — o più di una — così tu e il cavallo potete conoscervi prima di qualsiasi impegno.",
+  },
+  {
+    n: 5,
+    title: "Contratto di leasing",
+    body: "Una volta soddisfatto, redigeremo un contratto di leasing chiaro che copre durata, inclusioni e termini — nessuna sorpresa.",
+  },
+  {
+    n: 6,
+    title: "Inizia a cavalcare",
+    body: "Ritira il tuo programma, conosci il team e inizia la tua partnership — che sia il tuo primo galoppo o la tua prossima gara a 1.30m.",
+  },
+];
+
+const data = { en, it: itContent };
+
+export function getSteps(locale: Locale): Step[] {
+  return data[locale];
+}
+
+export { en as steps };

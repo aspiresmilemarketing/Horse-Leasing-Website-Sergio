@@ -1,59 +1,63 @@
 import { cn } from "@/lib/cn";
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { steps } from "@/content/steps";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { getSteps } from "@/content/steps";
 
 export interface HowItWorksProps {
+  locale: Locale;
   dict: Dictionary;
 }
 
-/**
- * The six-step journey rendered as a connected path on a deep olive band: a
- * gold spine threads the big Fraunces numerals so it reads as one continuous
- * route from enquiry to first ride, not six detached boxes.
- */
-export function HowItWorks({ dict }: HowItWorksProps) {
-  return (
-    <Section tone="olive" spacing="lg" id="how-it-works">
-      <SectionHeading
-        align="center"
-        eyebrow="The journey"
-        title={<span className="text-cream">{dict.sections.howItWorks}</span>}
-        subtitle={
-          <span className="text-cream/70">
-            From first message to first canter — a guided, no-pressure path.
-          </span>
-        }
-      />
+export function HowItWorks({ locale, dict }: HowItWorksProps) {
+  const stepsData = getSteps(locale);
 
-      <ol className="relative mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {steps.map((step, i) => (
-          <li key={step.n} className="relative flex gap-5">
-            {/* Connector to next item (within a row, on larger screens) */}
-            {i % 3 !== 2 && i !== steps.length - 1 && (
-              <span
-                aria-hidden
-                className="absolute left-16 right-0 top-7 hidden h-px bg-gradient-to-r from-gold/50 to-transparent lg:block"
-              />
-            )}
-            <span
-              className={cn(
-                "relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full",
-                "border border-gold/40 bg-olive-deep font-display text-2xl text-gold",
-              )}
-            >
-              {step.n}
+  return (
+    <Section tone="olive" spacing="lg" id="how-it-works" className="grain relative">
+      <ScrollReveal>
+        <SectionHeading
+          align="center"
+          eyebrow={locale === "it" ? "Il percorso" : "The journey"}
+          title={<span className="text-cream">{dict.sections.howItWorks}</span>}
+          subtitle={
+            <span className="text-cream/65">
+              {dict.sections.howItWorksSubtitle}
             </span>
-            <div className="pt-1">
-              <h3 className="font-display text-xl tracking-tight text-cream">
-                {step.title}
-              </h3>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-cream/65">
-                {step.body}
-              </p>
+          }
+        />
+      </ScrollReveal>
+
+      <ol className="relative mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        {stepsData.map((step, i) => (
+          <ScrollReveal key={step.n} delay={i * 100} as="li">
+            <div className="relative flex gap-5">
+              {i % 3 !== 2 && i !== stepsData.length - 1 && (
+                <span
+                  aria-hidden
+                  className="absolute left-16 right-0 top-7 hidden h-px bg-gradient-to-r from-gold/40 to-transparent lg:block"
+                />
+              )}
+              <span
+                className={cn(
+                  "relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full",
+                  "border border-gold/30 bg-olive-deep/80 font-display text-2xl text-gold",
+                  "shadow-[0_0_24px_-4px_rgba(201,162,75,0.15)]",
+                  "transition-all duration-300 hover:border-gold/60 hover:shadow-[0_0_32px_-4px_rgba(201,162,75,0.3)]",
+                )}
+              >
+                {step.n}
+              </span>
+              <div className="pt-1">
+                <h3 className="font-display text-xl tracking-tight text-cream">
+                  {step.title}
+                </h3>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-cream/60">
+                  {step.body}
+                </p>
+              </div>
             </div>
-          </li>
+          </ScrollReveal>
         ))}
       </ol>
     </Section>

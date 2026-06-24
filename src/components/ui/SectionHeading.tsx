@@ -9,11 +9,6 @@ export interface SectionHeadingProps {
   className?: string;
 }
 
-/**
- * The standard section header used across the site: a small gold tracked
- * eyebrow, a Fraunces display title, and an optional muted subtitle. Generous
- * vertical rhythm; left- or centre-aligned.
- */
 export function SectionHeading({
   eyebrow,
   title,
@@ -31,18 +26,19 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <span className="flex items-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.28em] text-gold">
-          <span aria-hidden className="h-px w-6 bg-gold/60" />
+        <span className="flex items-center gap-3 font-sans text-[0.68rem] font-medium uppercase tracking-[0.32em] text-gold">
+          <span aria-hidden className="h-px w-8 bg-gold/50" />
           {eyebrow}
+          <span aria-hidden className="h-px w-8 bg-gold/50" />
         </span>
       ) : null}
-      <h2 className="font-display text-3xl leading-[1.08] tracking-tight text-olive sm:text-4xl lg:text-[2.75rem]">
+      <h2 className="font-display text-[1.9rem] leading-[1.06] tracking-tight text-olive sm:text-4xl lg:text-[2.85rem]">
         {title}
       </h2>
       {subtitle ? (
         <p
           className={cn(
-            "font-sans text-base leading-relaxed text-olive/70 sm:text-lg",
+            "font-sans text-base leading-relaxed text-olive/65 sm:text-lg",
             centered ? "max-w-xl" : "max-w-2xl",
           )}
         >

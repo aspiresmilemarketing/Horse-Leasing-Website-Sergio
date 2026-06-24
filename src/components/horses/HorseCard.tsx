@@ -9,7 +9,6 @@ export interface HorseCardProps {
   horse: Horse;
   locale: Locale;
   dict: Dictionary;
-  /** Hint to the image loader for above-the-fold cards. */
   priority?: boolean;
   className?: string;
 }
@@ -20,13 +19,6 @@ const availabilityTone: Record<Availability, "gold" | "olive" | "sand"> = {
   waitlist: "sand",
 };
 
-/**
- * Editorial horse card used on the homepage and (later) the /horses index.
- * A tall cinematic portrait with an availability badge floating over a soft
- * gradient scrim, then the horse's name, breed · level, and a one-line
- * personality teaser. The whole card is a single link; hovering zooms the
- * photograph and lifts the card.
- */
 export function HorseCard({
   horse,
   locale,
@@ -41,9 +33,10 @@ export function HorseCard({
     <Link
       href={`/${locale}/horses/${horse.slug}`}
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-[3px] bg-cream",
-        "ring-1 ring-olive/10 transition-[transform,box-shadow] duration-500 ease-out",
-        "hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-30px_rgba(22,21,19,0.55)]",
+        "group relative flex flex-col overflow-hidden rounded-sm bg-cream",
+        "ring-1 ring-olive/8 shadow-[0_8px_32px_-12px_rgba(22,21,19,0.15)]",
+        "transition-all duration-500 ease-out",
+        "hover:-translate-y-2 hover:shadow-[0_32px_64px_-24px_rgba(22,21,19,0.35)] hover:ring-olive/15",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream",
         className,
       )}
@@ -55,34 +48,38 @@ export function HorseCard({
           fill
           priority={priority}
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-          className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.07]"
+          className="object-cover transition-transform duration-[1s] ease-out group-hover:scale-[1.06]"
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/0 to-ink/0"
+          className="absolute inset-0 bg-gradient-to-t from-ink/50 via-ink/5 to-transparent transition-opacity duration-500 group-hover:from-ink/60"
         />
         <div className="absolute left-4 top-4">
-          <Badge tone={tone} className="shadow-[0_2px_8px_-2px_rgba(0,0,0,0.4)]">
+          <Badge tone={tone} className="shadow-[0_2px_8px_-2px_rgba(0,0,0,0.35)]">
             {availabilityLabel}
           </Badge>
+        </div>
+
+        {/* Horse name overlay at bottom of image */}
+        <div className="absolute inset-x-0 bottom-0 p-5">
+          <h3 className="font-display text-2xl leading-tight tracking-tight text-cream drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]">
+            {horse.name}
+          </h3>
+          <p className="mt-1 font-sans text-[0.72rem] font-medium uppercase tracking-[0.16em] text-gold drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">
+            {horse.breed} <span className="text-cream/50">·</span> {horse.level}
+          </p>
         </div>
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-6">
-        <h3 className="font-display text-2xl leading-tight tracking-tight text-olive">
-          {horse.name}
-        </h3>
-        <p className="font-sans text-[0.78rem] font-medium uppercase tracking-[0.16em] text-gold">
-          {horse.breed} <span className="text-olive/40">·</span> {horse.level}
-        </p>
-        <p className="mt-1 line-clamp-2 font-sans text-sm leading-relaxed text-olive/65">
+        <p className="line-clamp-2 font-sans text-sm leading-relaxed text-olive/60">
           {horse.personality}
         </p>
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-4 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-olive transition-colors group-hover:text-gold">
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-4 font-sans text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-olive/70 transition-colors duration-300 group-hover:text-gold">
           {dict.common.viewHorse}
           <svg
             viewBox="0 0 24 24"
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.75"

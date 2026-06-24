@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n";
+
 export type TeamMember = {
   name: string;
   role: string;
@@ -6,9 +8,9 @@ export type TeamMember = {
   photo: string;
 };
 
-export const team: TeamMember[] = [
+const en: TeamMember[] = [
   {
-    name: "Alessandra Ferraro",
+    name: "Sergio Salvagio",
     role: "Founder & Head Instructor",
     credentials: [
       "FISE-certified riding instructor (Level 3)",
@@ -16,20 +18,30 @@ export const team: TeamMember[] = [
       "Sanfratellano breed specialist and Nebrodi conservation advocate",
       "Former assistant trainer at Centro Ippico Ambelia",
     ],
-    bio: "Born in the hills above Cefalù, Alessandra grew up riding Sanfratellano ponies bareback through the Nebrodi forests before training formally in Rome and competing across Italy. After a decade on the national showjumping circuit she returned to Sicily with a mission: to make quality horses accessible without the burden of ownership, and to bring international attention to the Sanfratellano breed. She oversees every horse match personally and still teaches six days a week.",
-    photo:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    name: "Davide Lo Presti",
-    role: "Yard Manager & Sport-Horse Trainer",
-    credentials: [
-      "FISE-certified trainer (jumping and eventing)",
-      "FEI Course Designer Level 1",
-      "Equine nutrition diploma (Università di Messina)",
-    ],
-    bio: "Davide manages the day-to-day operations of the yard — from feed schedules at dawn to late-evening health checks. A former eventing rider who transitioned into coaching after injury, he brings a meticulous eye to horse welfare and an infectious enthusiasm to every flatwork session. He designed the cross-country course on the property and is the person you'll WhatsApp at 10 pm when your horse looks a bit off.",
-    photo:
-      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    bio: "Born in the hills above Cefalù, Sergio grew up riding Sanfratellano ponies bareback through the Nebrodi forests before training formally in Rome and competing across Italy. After a decade on the national showjumping circuit he returned to Sicily with a mission: to make quality horses accessible without the burden of ownership, and to bring international attention to the Sanfratellano breed. He oversees every horse match personally and still teaches six days a week.",
+    photo: "/images/Sergio_Image.jpg",
   },
 ];
+
+const itContent: TeamMember[] = [
+  {
+    name: "Sergio Salvagio",
+    role: "Fondatore e Istruttore Capo",
+    credentials: [
+      "Istruttore di equitazione certificato FISE (Livello 3)",
+      "Ha gareggiato fino a 1.40m nel salto ostacoli a livello nazionale",
+      "Specialista della razza Sanfratellano e sostenitore della conservazione dei Nebrodi",
+      "Ex assistente allenatore presso il Centro Ippico Ambelia",
+    ],
+    bio: "Nato sulle colline sopra Cefalù, Sergio è cresciuto cavalcando puledri Sanfratellano a pelo attraverso i boschi dei Nebrodi prima di formarsi formalmente a Roma e gareggiare in tutta Italia. Dopo un decennio nel circuito nazionale di salto ostacoli, è tornato in Sicilia con una missione: rendere i cavalli di qualità accessibili senza l'onere della proprietà e portare l'attenzione internazionale sulla razza Sanfratellano. Supervisiona personalmente ogni abbinamento cavallo-cavaliere e insegna ancora sei giorni a settimana.",
+    photo: "/images/Sergio_Image.jpg",
+  },
+];
+
+const data = { en, it: itContent };
+
+export function getTeam(locale: Locale): TeamMember[] {
+  return data[locale];
+}
+
+export { en as team };
